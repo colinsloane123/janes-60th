@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Jane's 60th" />
+  <title>Happy 60th Birthday, Jane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-midnight: #0b0e17;
+      --bg-velvet: #171224;
+      --card-bg: rgba(26, 23, 39, 0.88);
+      --card-border: rgba(212, 175, 55, 0.3);
+      --gold: #d4af37;
+      --gold-light: #f3e09d;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --burgundy: #4a1525;
+      --text-main: #f7f4eb;
+      --text-muted: #b8b2a6;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #231429 0%, var(--bg-midnight) 65%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ================= LOCK SCREEN ================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #2a1324 0%, #090b12 85%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .crown-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+    }
+
+    .lock-title {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .lock-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 320px;
+      margin-bottom: 1.75rem;
+    }
+
+    .passcode-box {
+      display: flex;
+      gap: 0.6rem;
+      width: 100%;
+      max-width: 280px;
+      margin-bottom: 0.75rem;
+    }
+
+    .passcode-box input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .passcode-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158 0%, #b88d25 100%);
+      color: #120e08;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline-gold {
+      width: 100%;
+      margin-top: 0.65rem;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(212, 175, 55, 0.25);
+    }
+
+    .lock-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .lock-error {
+      color: #ff7b89;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      min-height: 1.2rem;
+    }
+
+    /* ================= LIGHTBOX FULLSCREEN PHOTO VIEWER ================= */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(6, 8, 14, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      cursor: zoom-out;
+    }
+
+    #lightbox.active {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ================= MAIN APP LAYOUT ================= */
+    #app-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 1.5rem 1.15rem 9.5rem;
+    }
+
+    header.app-header {
+      text-align: center;
+      padding: 1rem 0 1.75rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      margin-bottom: 1.75rem;
+    }
+
+    .date-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--card-border);
+      background: var(--gold-dim);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1.hero-name {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .hero-tagline {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .velvet-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(145deg, #1b1020, #0d101b);
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+
+    .inline-video-box {
+      margin: 0.85rem 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      background: #080a10;
+    }
+
+    .inline-video-box video {
+      width: 100%;
+      display: block;
+      max-height: 360px;
+    }
+
+    .reason-box {
+      background: linear-gradient(135deg, rgba(74, 21, 37, 0.55) 0%, rgba(23, 18, 36, 0.9) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+
+    .reason-text {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--text-main);
+      margin: 0.75rem 0 1.1rem;
+      min-height: 3.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= TIMELINE ================= */
+    .timeline {
+      position: relative;
+      padding-left: 1.4rem;
+      border-left: 2px solid rgba(212, 175, 55, 0.35);
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.82rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .era-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+    }
+
+    /* ================= PHOTO GALLERIES ================= */
+    .photo-grid-single {
+      margin-top: 0.85rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      cursor: zoom-in;
+    }
+
+    .photo-grid-single img {
+      width: 100%;
+      display: block;
+    }
+
+    .photo-grid-multi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .photo-grid-multi.two-col {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+
+    .photo-grid-multi .grid-cell {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      aspect-ratio: 1 / 1;
+      background: #12101c;
+      cursor: zoom-in;
+    }
+
+    .photo-grid-multi.two-col .grid-cell {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-grid-multi img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-grid-multi .grid-cell:hover img {
+      transform: scale(1.04);
+    }
+
+    .hidden-photo {
+      display: none;
+    }
+
+    .photo-grid-multi.expanded .hidden-photo {
+      display: block;
+    }
+
+    /* ================= FAMILY WALL ================= */
+    .wall-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .tribute-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.3rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .tribute-author {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .video-pill {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid var(--card-border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .tribute-quote {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin-top: 0.75rem;
+    }
+
+    /* ================= OPEN WHEN ENVELOPES ================= */
+    .envelope-card {
+      background: linear-gradient(145deg, rgba(46, 18, 32, 0.75), rgba(20, 18, 34, 0.95));
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .envelope-card.open {
+      border-color: var(--gold);
+    }
+
+    .envelope-header {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .envelope-label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--gold-light);
+    }
+
+    .envelope-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 0.15rem;
+    }
+
+    .envelope-icon {
+      font-size: 1.3rem;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-card.open .envelope-icon {
+      transform: rotate(180deg);
+    }
+
+    .envelope-body {
+      display: none;
+      padding: 0 1.3rem 1.35rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .envelope-card.open .envelope-body {
+      display: block;
+      padding-top: 1rem;
+    }
+
+    /* ================= FLOATING MUSIC PLAYER BAR ================= */
+    #music-bar {
+      position: fixed;
+      bottom: calc(3.9rem + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 1.5rem);
+      max-width: 656px;
+      background: linear-gradient(135deg, rgba(42, 18, 33, 0.96), rgba(18, 16, 30, 0.96));
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 0.55rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      z-index: 490;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+    }
+
+    .music-disc {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .music-disc.spinning {
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .music-text {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .music-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-artist {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .music-btn {
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 10px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .music-btn.primary {
+      background: linear-gradient(135deg, #e5c158 0%, #b88d25 100%);
+      color: #120e08;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 14, 23, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.55rem 0.25rem calc(0.55rem + env(safe-area-inset-bottom));
+      z-index: 500;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.72rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      padding: 0.3rem 0.6rem;
+      border-radius: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-btn span.icon {
+      font-size: 1.25rem;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PASSCODE LOCK SCREEN ================= -->
+  <div id="lock-screen">
+    <div class="crown-badge">👑</div>
+    <h2 class="lock-title">For Jane Carol Sloane</h2>
+    <p class="lock-sub">A private 60th birthday keepsake made with love by Colin &amp; your family.</p>
+    <div class="passcode-box">
+      <input type="text" id="passcode-input" placeholder="1966" maxlength="10" onkeydown="if(event.key==='Enter') checkPasscode()" />
+      <button class="btn-gold" onclick="checkPasscode()">Enter</button>
+    </div>
+    <p class="lock-hint">Hint: The year a legend was born (or the King's first name)</p>
+    <p class="lock-error" id="lock-error"></p>
+  </div>
+
+  <!-- ================= FULLSCREEN PHOTO LIGHTBOX ================= -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <!-- ================= MAIN APP ================= -->
+  <div id="app-container">
+    <header class="app-header">
+      <div class="date-pill">21 December 1966 &bull; 60 Years</div>
+      <h1 class="hero-name">Happy 60th Birthday, Jane</h1>
+      <p class="hero-tagline">Our rock, our heart, and the most loyal soul we know.</p>
+    </header>
+
+    <!-- TAB 1: HOME & FILM -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="velvet-card">
+        <h2 class="section-heading">🎬 Your 60th Tribute Film</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">
+          Grab a cuppa, get comfortable, and press play. Made from photos, stories, and video messages from the people who love you most.
+        </p>
+        <div class="video-frame">
+          <div style="font-size: 2rem; margin-bottom: 0.4rem;">🎞️</div>
+          <strong style="color: var(--gold-light);">Tribute Documentary Ready for Premiere</strong>
+          <span style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+            (Main documentary slot — plus individual video clips are live on the Timeline &amp; Family Wall tabs!)
+          </span>
+        </div>
+      </div>
+
+      <div class="velvet-card">
+        <h2 class="section-heading">💌 A Note From Col</h2>
+        <div class="photo-grid-single" style="margin-bottom: 1.1rem;" onclick="openLightbox('Images/03-home-wedding4.jpg')">
+          <img src="Images/03-home-wedding4.jpg" alt="Forever and forever" />
+        </div>
+        <p style="margin-bottom: 0.85rem;">
+          Happy 60th birthday, my love. You have spent so much of your life quietly holding everyone else up—through hospital stays, heavy days, and everything in between—often without ever asking for credit.
+        </p>
+        <p>
+          I wanted to build something that stays with you long after today, so whenever you forget just how extraordinary you are, you can open this up and see yourself through our eyes.
+        </p>
+      </div>
+
+      <div class="reason-box">
+        <span class="era-badge">Daily Reminder</span>
+        <div class="reason-text" id="reason-display"></div>
+        <button class="btn-gold" onclick="nextReason()">Show Another Reason ✨</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: 60 YEARS TIMELINE -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="velvet-card">
+        <h2 class="section-heading">✨ 60 Years in Chapters</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Six decades of laughter, loyalty, Elvis songs, and fierce love. Tap any photo to view it full-screen.
+        </p>
+        <div class="timeline" id="timeline-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FAMILY WALL -->
+    <section id="tab-wall" class="tab-panel">
+      <div class="velvet-card" style="margin-bottom: 1rem;">
+        <h2 class="section-heading">❤️ Messages &amp; Videos From Your Crew</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Tap play on the video clips, tap any photo to enlarge, and read the messages from everyone who loves you.
+        </p>
+      </div>
+      <div class="wall-grid" id="wall-container"></div>
+    </section>
+
+    <!-- TAB 4: OPEN WHEN VAULT -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="velvet-card">
+        <h2 class="section-heading">✉️ "Open When..." Vault</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Keep this saved on your phone. Tap an envelope whenever you need a reminder of who you are to us.
+        </p>
+      </div>
+      <div id="vault-container"></div>
+    </section>
+  </div>
+
+  <!-- ================= FLOATING MUSIC BAR ================= -->
+  <div id="music-bar">
+    <div class="music-info">
+      <span class="music-disc" id="music-disc">🎵</span>
+      <div class="music-text">
+        <span class="music-title" id="track-title">Rise Slow</span>
+        <span class="music-artist" id="track-artist">Kimo Sounds • Tap Play for Soundtrack</span>
+      </div>
+    </div>
+    <div class="music-controls">
+      <button class="music-btn primary" id="play-pause-btn" onclick="toggleMusic()">▶ Play</button>
+      <button class="music-btn" onclick="nextTrack()" title="Next Track">⏭</button>
+    </div>
+    <audio id="bg-audio" preload="metadata"></audio>
+  </div>
+
+  <!-- ================= BOTTOM NAVIGATION ================= -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home', this)">
+      <span class="icon">🎬</span>
+      <span>Home &amp; Film</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('timeline', this)">
+      <span class="icon">🕰️</span>
+      <span>60 Years</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('wall', this)">
+      <span class="icon">❤️</span>
+      <span>Family Wall</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('vault', this)">
+      <span class="icon">✉️</span>
+      <span>Open When</span>
+    </button>
+  </nav>
+
+  <script>
+    /* =====================================================================
+       EASY CONTENT CONFIGURATION (All your audio, videos, photos & letters)
+       ===================================================================== */
+
+    function makeNumberedList(prefix, start, end, padDigits, ext) {
+      const list = [];
+      for (let i = start; i <= end; i++) {
+        const num = padDigits > 0 ? String(i).padStart(padDigits, "0") : String(i);
+        list.push(`${prefix}${num}${ext}`);
+      }
+      return list;
+    }
+
+    const PLAYLIST = [
+      {
+        title: "Rise Slow",
+        artist: "Kimo Sounds",
+        src: "Audio/riseslow.mp3"
+      },
+      {
+        title: "Stuck On You (Reggae Version)",
+        artist: "Rastafactori",
+        src: "Audio/stuckonyou.mp3"
+      }
+    ];
+
+    const REASONS_WE_LOVE_YOU = [
+      "You dropped everything to stay by Aunty Wendy's side in Krakow for two months without blinking.",
+      "You are the rock that Hayley, Gail, Lorraine, and the whole family lean on.",
+      "Even on your hardest mental health days, you still show up with kindness for everyone else.",
+      "Your love for Elvis and the memories we made at Graceland never fail to light up your face.",
+      "Whether cheering at Odsal or swearing at the ref on Sky TV, nobody backs the Bradford Bulls like you.",
+      "You brought Aunty Wendy safely home from Poland and still care for her every single week."
+    ];
+
+    const TIMELINE_CHAPTERS = [
+      {
+        era: "Chapter 1 • Growing Up & Early Years",
+        title: "Sisters, Nieces & Roots",
+        text: "Growing up alongside Hayley, Gail, Lorraine, and John—and precious early memories with the nieces.",
+        video: "",
+        photos: makeNumberedList("Images/01-childhood-nieces-", 1, 5, 2, ".jpg")
+      },
+      {
+        era: "Chapter 2 • The King",
+        title: "Elvis & Graceland",
+        text: "From Elvis records at home to walking through Graceland with your mum Diane in September 2024—a bucket-list dream come true.",
+        video: "",
+        photos: makeNumberedList("Images/02-elvis", 1, 8, 0, ".jpg")
+      },
+      {
+        era: "Chapter 3 • Home, Family & Adventures",
+        title: "Our Forever, Australia & Grandkids",
+        text: "From our wedding day to Christmases, unforgettable trips to Australia, and watching the grandkids grow up.",
+        video: "",
+        photos: [
+          "Images/03-home-wedding1.jpg",
+          "Images/03-home-wedding2.gif",
+          "Images/03-home-wedding2.jpg",
+          "Images/03-home-wedding3.jpg",
+          "Images/03-home-wedding4.jpg",
+          "Images/03-home-wedding5.jpg",
+          "Images/03-home-christmas1.jpg",
+          "Images/03-home-christmas2.jpg",
+          "Images/03-home-christmas3.jpg",
+          "Images/03-home-grandkids1.jpg",
+          "Images/03-home-grandkids2.jpg",
+          "Images/03-home-holidays.jpg",
+          "Images/03-home-holidays1.jpg",
+          "Images/03-home-holidays2.jpg",
+          "Images/03-home-holidays3.jpg",
+          "Images/03-home-holidays4.jpg",
+          ...makeNumberedList("Images/03-home-australia", 1, 29, 0, ".jpg")
+        ]
+      },
+      {
+        era: "Chapter 4 • Winter 2024 – 2025",
+        title: "The Rock of Krakow",
+        text: "When Aunty Wendy fell ill at the Krakow Christmas markets in December 2024, you never left her side—staying in Poland until February 17th, 2025, bringing her safely home to Bradford, and continuing to care for her every single week since.",
+        video: "",
+        photos: [
+          "Images/04-krakow-lock.jpg",
+          ...makeNumberedList("Images/04-krakow-xmas", 1, 5, 0, ".jpg"),
+          ...makeNumberedList("Images/04-krakow-travel", 1, 15, 0, ".jpg")
+        ]
+      },
+      {
+        era: "Chapter 5 • February 2026",
+        title: "Zakopane Family Adventures",
+        text: "Back in Poland for proper holiday memories with James, Lee, Isobelle, and Theo—mountain views, family laughs, and a legendary Biedronka loyalty card run.",
+        video: "Videos/extra-zakopane-2026.mp4",
+        photos: []
+      }
+    ];
+
+    const FAMILY_WALL = [
+      {
+        author: "Irene & Crew",
+        video: "Videos/01-party-poppers.mp4",
+        photos: [],
+        quote: "Party poppers, blowers, and a massive Happy 60th Birthday wish from all of us—have a wonderful day, Jane!"
+      },
+      {
+        author: "Mary",
+        video: "Videos/01-mary.mp4",
+        photos: [
+          "Images/wall-mary-01.jpg"
+        ],
+        quote: "Hi Jane! Happy 60th birthday. Hope you have a lovely day, and I hope our Colin spoils you rotten, as I'm sure he will. See you soon!"
+      },
+      {
+        author: "Gail",
+        video: "Videos/01-gail.mp4",
+        photos: makeNumberedList("Images/wall-gail-", 1, 13, 2, ".jpg"),
+        quote: "Happy 60th birthday to my big sister Jibby! You give so much love to everybody else, sometimes you forget to give it to yourself—well remember you're very loved. Love you very much!"
+      },
+      {
+        author: "Alan",
+        video: "Videos/01-alan.mp4",
+        photos: [],
+        quote: "Here's wishing my potty-mouth sister-in-law a fabulous 60th birthday! On a serious note, I hope you have an amazing time—for a person who is so generous with her love and care for others, you deserve it. I couldn't wish for a better sister-in-law."
+      },
+      {
+        author: "David & Tracy",
+        video: "Videos/01-davetracy.mp4",
+        photos: [],
+        quote: "Happy 60th Birthday, Jane! I've got such fond memories of you taking us into town as kids—especially your obsession with buying clothes from River Island! That, and going to watch the Bulls, or listening to you swearing at the ref and opposition players whenever they were on Sky TV! Have a brilliant 60th!"
+      },
+      {
+        author: "The Grandkids",
+        video: "Videos/01-grandkids.mp4",
+        photos: [
+          "Images/03-home-grandkids1.jpg",
+          "Images/03-home-grandkids2.jpg"
+        ],
+        quote: "Happy 60th Birthday! Sending massive hugs and birthday wishes!"
+      },
+      {
+        author: "Special Birthday Clip",
+        video: "Videos/01-jane.mp4",
+        photos: [],
+        quote: "Celebrating 60 fabulous years!"
+      },
+      {
+        author: "Hayley",
+        video: "",
+        photos: makeNumberedList("Images/wall-hayley-", 1, 100, 2, ".jpg"),
+        quote: "Happy 60th Birthday, Jane! Love you loads! (Ready for Hayley's personal message when she sends it!)"
+      },
+      {
+        author: "Col & Jane",
+        video: "",
+        photos: makeNumberedList("Images/wall-janecol-", 1, 12, 2, ".jpg"),
+        quote: "Through every adventure, quiet cuppa, and crazy year—here's to our next chapter together. Love you always, Col."
+      },
+      {
+        author: "Elvis (The Pug) 🐾",
+        video: "",
+        photos: makeNumberedList("Images/wall-elvis-", 1, 22, 2, ".jpg"),
+        quote: "Woof! Happy 60th Birthday to my favourite human (and thank you for naming me after the King). Extra treats today please!"
+      },
+      {
+        author: "Simon & Crew",
+        video: "",
+        photos: [
+          "Images/wall-simon-01.jpg",
+          "Images/wall-simon-02.jpg"
+        ],
+        quote: "Happy 60th, Jane! Everyone needs someone in their corner who won’t sugar-coat things, and I’ve always been grateful that’s you. Whenever things haven't gone to plan, I could always count on you to skip the nonsense, give it to me straight, and still offer the best support going. Cheers to 60 years of keeping us all in line!"
+      },
+      {
+        author: "Ethan",
+        video: "",
+        photos: [
+          "Images/wall-ethan-01.jpg",
+          "Images/wall-ethan-02.jpg"
+        ],
+        quote: "Happy 60th Birthday, Jane! Have a fantastic day!"
+      },
+      {
+        author: "Mum (Diane) & Dad",
+        video: "",
+        photos: [
+          "Images/wall-mum-01.jpg",
+          "Images/wall-dad-01.jpg",
+          "Images/wall-dad-02.jpg"
+        ],
+        quote: "So proud of the woman you are. Wishing you the happiest 60th birthday, Jane!"
+      },
+      {
+        author: "Lee",
+        video: "",
+        photos: [
+          "Images/wall-lee-01.jpg",
+          "Images/wall-lee02.jpg"
+        ],
+        quote: "Happy 60th Birthday, Jane! Wishing you the best day ever! (Ready for Lee's personal message when it arrives!)"
+      },
+      {
+        author: "Aunty Wendy",
+        video: "",
+        photos: [],
+        quote: "Placeholder for Wendy's message from your visit—her words about Krakow and your constant care."
+      }
+    ];
+
+    const OPEN_WHEN_LETTERS = [
+      {
+        label: "Open when you're having a heavy day",
+        sub: "For the days when everything feels exhausting",
+        paragraphs: [
+          "Take a deep breath, my love. You carry so much for so many people, and you don't have to be strong every single second of the day.",
+          "On the days when your mind feels heavy, let me carry things for a bit. Put the kettle on, cuddle Elvis, and remember that you don't have to fix anything today—just resting is more than enough. I've got you. Always. — Col"
+        ],
+        photo: "Images/03-home-wedding3.jpg"
+      },
+      {
+        label: "Open when you feel unappreciated",
+        sub: "A reminder of the difference you make",
+        paragraphs: [
+          "Think about what you did in Krakow from December 2024 to February 2025. Most people talk about being there for family—you actually lived it, putting your own life and job on hold for months so Wendy wasn't alone in a foreign hospital.",
+          "Even when nobody says it out loud during a busy week, every single person in this family sees your heart. You are irreplaceable."
+        ],
+        photo: "Images/04-krakow-lock.jpg"
+      },
+      {
+        label: "Open when you need a smile",
+        sub: "A little Graceland & Elvis magic",
+        paragraphs: [
+          "Put on 'Can't Help Falling in Love' or 'Suspicious Minds', look at a photo from Memphis, and remember how lucky Elvis the pug is to be named after the King himself. Better days are always around the corner."
+        ],
+        photo: "Images/02-elvis1.jpg"
+      }
+    ];
+
+    /* =====================================================================
+       MUSIC PLAYER ENGINE (Smart ducking when videos play)
+       ===================================================================== */
+    let currentTrack = 0;
+    const audioEl = document.getElementById("bg-audio");
+    const playPauseBtn = document.getElementById("play-pause-btn");
+    const musicDisc = document.getElementById("music-disc");
+
+    function loadTrack(index) {
+      currentTrack = index;
+      const track = PLAYLIST[currentTrack];
+      audioEl.src = track.src;
+      document.getElementById("track-title").textContent = track.title;
+      document.getElementById("track-artist").textContent = track.artist;
+    }
+
+    function toggleMusic() {
+      if (audioEl.paused) {
+        document.querySelectorAll("video").forEach(v => v.pause());
+        audioEl.play();
+        playPauseBtn.textContent = "⏸ Pause";
+        musicDisc.classList.add("spinning");
+      } else {
+        audioEl.pause();
+        playPauseBtn.textContent = "▶ Play";
+        musicDisc.classList.remove("spinning");
+      }
+    }
+
+    function nextTrack() {
+      const wasPlaying = !audioEl.paused;
+      loadTrack((currentTrack + 1) % PLAYLIST.length);
+      if (wasPlaying) {
+        audioEl.play();
+        playPauseBtn.textContent = "⏸ Pause";
+        musicDisc.classList.add("spinning");
+      }
+    }
+
+    audioEl.addEventListener("ended", () => {
+      loadTrack((currentTrack + 1) % PLAYLIST.length);
+      audioEl.play();
+    });
+
+    /* =====================================================================
+       APP ENGINE (Builds the page automatically from the lists above)
+       ===================================================================== */
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("active");
+    }
+
+    let galleryCounter = 0;
+    function renderPhotos(photoList) {
+      if (!photoList || photoList.length === 0) return "";
+      if (photoList.length === 1) {
+        return `<div class="photo-grid-single" onclick="openLightbox('${photoList[0]}')"><img src="${photoList[0]}" alt="Memory photo" loading="lazy" /></div>`;
+      }
+      const gridId = `gallery-${galleryCounter++}`;
+      const gridClass = photoList.length === 2 ? "photo-grid-multi two-col" : "photo-grid-multi";
+      const previewLimit = 9;
+      const hasMore = photoList.length > previewLimit;
+
+      const cells = photoList.map((src, idx) => {
+        const hiddenClass = (hasMore && idx >= previewLimit) ? " hidden-photo" : "";
+        return `<div class="grid-cell${hiddenClass}" onclick="openLightbox('${src}')"><img src="${src}" alt="Memory photo" loading="lazy" /></div>`;
+      }).join("");
+
+      const toggleBtn = hasMore
+        ? `<button class="btn-outline-gold" onclick="toggleGallery('${gridId}', ${photoList.length}, this)">Show All ${photoList.length} Photos ✨</button>`
+        : "";
+
+      return `<div id="${gridId}" class="${gridClass}">${cells}</div>${toggleBtn}`;
+    }
+
+    function toggleGallery(gridId, totalCount, btn) {
+      const grid = document.getElementById(gridId);
+      const isExpanded = grid.classList.toggle("expanded");
+      btn.textContent = isExpanded ? "Show Fewer Photos ▲" : `Show All ${totalCount} Photos ✨`;
+    }
+
+    function renderVideo(videoSrc) {
+      if (!videoSrc) return "";
+      return `
+        <div class="inline-video-box">
+          <video controls playsinline preload="metadata" onplay="handleVideoPlay(this)">
+            <source src="${videoSrc}" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+      `;
+    }
+
+    function handleVideoPlay(activeVideo) {
+      if (!audioEl.paused) {
+        audioEl.pause();
+        playPauseBtn.textContent = "▶ Play";
+        musicDisc.classList.remove("spinning");
+      }
+      document.querySelectorAll("video").forEach(v => {
+        if (v !== activeVideo) v.pause();
+      });
+    }
+
+    function buildApp() {
+      loadTrack(0);
+      document.getElementById("reason-display").textContent = `"${REASONS_WE_LOVE_YOU[0]}"`;
+
+      const timelineEl = document.getElementById("timeline-container");
+      timelineEl.innerHTML = TIMELINE_CHAPTERS.map(ch => `
+        <div class="timeline-item">
+          <span class="era-badge">${ch.era}</span>
+          <h3 style="margin: 0.2rem 0 0.4rem;">${ch.title}</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">${ch.text}</p>
+          ${renderVideo(ch.video)}
+          ${renderPhotos(ch.photos)}
+        </div>
+      `).join("");
+
+      const wallEl = document.getElementById("wall-container");
+      wallEl.innerHTML = FAMILY_WALL.map(item => `
+        <div class="tribute-card">
+          <div class="tribute-author">
+            <span>${item.author}</span>
+            ${item.video ? `<span class="video-pill">🎬 Video Clip</span>` : ""}
+          </div>
+          ${renderVideo(item.video)}
+          ${renderPhotos(item.photos)}
+          <p class="tribute-quote">"${item.quote}"</p>
+        </div>
+      `).join("");
+
+      const vaultEl = document.getElementById("vault-container");
+      vaultEl.innerHTML = OPEN_WHEN_LETTERS.map(env => `
+        <div class="envelope-card" onclick="this.classList.toggle('open')">
+          <button class="envelope-header">
+            <div>
+              <span class="envelope-label">${env.label}</span>
+              <span class="envelope-sub">${env.sub}</span>
+            </div>
+            <span class="envelope-icon">✉️</span>
+          </button>
+          <div class="envelope-body">
+            ${env.paragraphs.map(p => `<p style="margin-bottom: 0.75rem;">${p}</p>`).join("")}
+            ${env.photo ? `<div class="photo-grid-single" onclick="event.stopPropagation(); openLightbox('${env.photo}')"><img src="${env.photo}" alt="Keepsake photo" loading="lazy" /></div>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    let reasonIndex = 0;
+    function nextReason() {
+      reasonIndex = (reasonIndex + 1) % REASONS_WE_LOVE_YOU.length;
+      const el = document.getElementById("reason-display");
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.textContent = `"${REASONS_WE_LOVE_YOU[reasonIndex]}"`;
+        el.style.opacity = 1;
+      }, 180);
+    }
+
+    function checkPasscode() {
+      const val = document.getElementById("passcode-input").value.trim().toUpperCase();
+      if (val === "1966" || val === "ELVIS") {
+        document.getElementById("lock-screen").classList.add("unlocked");
+      } else {
+        document.getElementById("lock-error").textContent = "Not quite! Try 1966 or ELVIS ✨";
+      }
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll("video").forEach(v => v.pause());
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    buildApp();
+  </script>
+</body>
+</html>
