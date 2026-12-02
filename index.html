@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Jane's 60th" />
@@ -33,13 +33,31 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background: radial-gradient(circle at top center, #231429 0%, var(--bg-midnight) 65%);
       color: var(--text-main);
       font-family: var(--font-sans);
-      min-height: 100vh;
       line-height: 1.6;
-      overflow-x: hidden;
+    }
+
+    /* ================= LOCKED APP SHELL (ANCHORS BOTTOM NAV ON iOS) ================= */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
     }
 
     /* ================= LOCK SCREEN ================= */
@@ -259,18 +277,18 @@
       opacity: 0.8;
     }
 
-    /* ================= MAIN APP LAYOUT ================= */
+    /* ================= MAIN APP CONTENT ================= */
     #app-container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 1.5rem 1.15rem 9.5rem;
+      padding: calc(1.25rem + env(safe-area-inset-top)) 1.15rem 2.25rem;
     }
 
     header.app-header {
       text-align: center;
-      padding: 1rem 0 1.75rem;
+      padding: 0.75rem 0 1.65rem;
       border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.65rem;
     }
 
     .date-pill {
@@ -583,36 +601,37 @@
       padding-top: 1rem;
     }
 
-    /* ================= FLOATING MUSIC PLAYER BAR ================= */
+    /* ================= ANCHORED BOTTOM DOCK (MUSIC + NAV) ================= */
+    #bottom-dock {
+      flex-shrink: 0;
+      background: rgba(11, 14, 23, 0.98);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 0.5rem 0.75rem calc(0.45rem + env(safe-area-inset-bottom));
+      z-index: 500;
+    }
+
     #music-bar {
-      position: fixed;
-      bottom: calc(3.9rem + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 1.5rem);
       max-width: 656px;
-      background: linear-gradient(135deg, rgba(42, 18, 33, 0.96), rgba(18, 16, 30, 0.96));
-      backdrop-filter: blur(12px);
+      margin: 0 auto 0.45rem;
+      background: linear-gradient(135deg, rgba(42, 18, 33, 0.98), rgba(18, 16, 30, 0.98));
       border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      padding: 0.45rem 0.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      z-index: 490;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+      gap: 0.65rem;
     }
 
     .music-info {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
       overflow: hidden;
     }
 
     .music-disc {
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       flex-shrink: 0;
     }
 
@@ -631,7 +650,7 @@
     }
 
     .music-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--gold-light);
       display: block;
@@ -640,7 +659,7 @@
     }
 
     .music-artist {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       display: block;
     }
@@ -648,7 +667,7 @@
     .music-controls {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       flex-shrink: 0;
     }
 
@@ -656,9 +675,9 @@
       background: var(--gold-dim);
       border: 1px solid var(--gold);
       color: var(--gold-light);
-      border-radius: 10px;
-      padding: 0.4rem 0.7rem;
-      font-size: 0.8rem;
+      border-radius: 9px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -668,19 +687,11 @@
       color: #120e08;
     }
 
-    /* ================= BOTTOM NAVIGATION ================= */
     nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(11, 14, 23, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      max-width: 656px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-around;
-      padding: 0.55rem 0.25rem calc(0.55rem + env(safe-area-inset-bottom));
-      z-index: 500;
     }
 
     .nav-btn {
@@ -690,17 +701,17 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.2rem;
+      gap: 0.15rem;
       font-size: 0.72rem;
       font-family: var(--font-sans);
       cursor: pointer;
-      padding: 0.3rem 0.6rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 10px;
       transition: color 0.2s ease;
     }
 
     .nav-btn span.icon {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
     }
 
     .nav-btn.active {
@@ -736,119 +747,124 @@
     <span class="lb-hint" id="lb-hint">Swipe left or right to browse</span>
   </div>
 
-  <!-- ================= MAIN APP ================= -->
-  <div id="app-container">
-    <header class="app-header">
-      <div class="date-pill">21 December 1966 &bull; 60 Years</div>
-      <h1 class="hero-name">Happy 60th Birthday, Jane</h1>
-      <p class="hero-tagline">Our rock, our heart, and the most loyal soul we know.</p>
-    </header>
+  <!-- ================= LOCKED APP SHELL ================= -->
+  <div id="app-shell">
+    <div id="scroll-area">
+      <div id="app-container">
+        <header class="app-header">
+          <div class="date-pill">21 December 1966 &bull; 60 Years</div>
+          <h1 class="hero-name">Happy 60th Birthday, Jane</h1>
+          <p class="hero-tagline">Our rock, our heart, and the most loyal soul we know.</p>
+        </header>
 
-    <!-- TAB 1: HOME & FILM -->
-    <section id="tab-home" class="tab-panel active">
-      <div class="velvet-card">
-        <h2 class="section-heading">🎬 Your 60th Tribute Film</h2>
-        <p style="color: var(--text-muted); font-size: 0.92rem;">
-          Grab a cuppa, get comfortable, and press play. Made from photos, stories, and video messages from the people who love you most.
-        </p>
-        <div class="video-frame">
-          <div style="font-size: 2rem; margin-bottom: 0.4rem;">🎞️</div>
-          <strong style="color: var(--gold-light);">Tribute Documentary Ready for Premiere</strong>
-          <span style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
-            (Main documentary slot — plus individual video clips are live on the Timeline &amp; Family Wall tabs!)
-          </span>
-        </div>
-      </div>
+        <!-- TAB 1: HOME & FILM -->
+        <section id="tab-home" class="tab-panel active">
+          <div class="velvet-card">
+            <h2 class="section-heading">🎬 Your 60th Tribute Film</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Grab a cuppa, get comfortable, and press play. Made from photos, stories, and video messages from the people who love you most.
+            </p>
+            <div class="video-frame">
+              <div style="font-size: 2rem; margin-bottom: 0.4rem;">🎞️</div>
+              <strong style="color: var(--gold-light);">Tribute Documentary Ready for Premiere</strong>
+              <span style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+                (Main documentary slot — plus individual video clips are live on the Timeline &amp; Family Wall tabs!)
+              </span>
+            </div>
+          </div>
 
-      <div class="velvet-card">
-        <h2 class="section-heading">💌 A Note From Col</h2>
-        <div class="photo-grid-single" style="margin-bottom: 1.1rem;" onclick="openSingleLightbox('03-home-wedding4.jpg')">
-          <img src="03-home-wedding4.jpg" alt="Forever and forever" />
-        </div>
-        <p style="margin-bottom: 0.85rem;">
-          Happy 60th birthday, my love. You have spent so much of your life quietly holding everyone else up—through hospital stays, heavy days, and everything in between—often without ever asking for credit.
-        </p>
-        <p>
-          I wanted to build something that stays with you long after today, so whenever you forget just how extraordinary you are, you can open this up and see yourself through our eyes.
-        </p>
-      </div>
+          <div class="velvet-card">
+            <h2 class="section-heading">💌 A Note From Col</h2>
+            <div class="photo-grid-single" style="margin-bottom: 1.1rem;" onclick="openSingleLightbox('03-home-wedding4.jpg')">
+              <img src="03-home-wedding4.jpg" alt="Forever and forever" />
+            </div>
+            <p style="margin-bottom: 0.85rem;">
+              Happy 60th birthday, my love. You have spent so much of your life quietly holding everyone else up—through hospital stays, heavy days, and everything in between—often without ever asking for credit.
+            </p>
+            <p>
+              I wanted to build something that stays with you long after today, so whenever you forget just how extraordinary you are, you can open this up and see yourself through our eyes.
+            </p>
+          </div>
 
-      <div class="reason-box">
-        <span class="era-badge">Daily Reminder</span>
-        <div class="reason-text" id="reason-display"></div>
-        <button class="btn-gold" onclick="nextReason()">Show Another Reason ✨</button>
-      </div>
-    </section>
+          <div class="reason-box">
+            <span class="era-badge">Daily Reminder</span>
+            <div class="reason-text" id="reason-display"></div>
+            <button class="btn-gold" onclick="nextReason()">Show Another Reason ✨</button>
+          </div>
+        </section>
 
-    <!-- TAB 2: 60 YEARS TIMELINE -->
-    <section id="tab-timeline" class="tab-panel">
-      <div class="velvet-card">
-        <h2 class="section-heading">✨ 60 Years in Chapters</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
-          Six decades of laughter, loyalty, Elvis songs, and fierce love. Tap any photo and swipe to browse.
-        </p>
-        <div class="timeline" id="timeline-container"></div>
-      </div>
-    </section>
+        <!-- TAB 2: 60 YEARS TIMELINE -->
+        <section id="tab-timeline" class="tab-panel">
+          <div class="velvet-card">
+            <h2 class="section-heading">✨ 60 Years in Chapters</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+              Six decades of laughter, loyalty, Elvis songs, and fierce love. Tap any photo and swipe to browse.
+            </p>
+            <div class="timeline" id="timeline-container"></div>
+          </div>
+        </section>
 
-    <!-- TAB 3: FAMILY WALL -->
-    <section id="tab-wall" class="tab-panel">
-      <div class="velvet-card" style="margin-bottom: 1rem;">
-        <h2 class="section-heading">❤️ Messages &amp; Videos From Your Crew</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Tap play on the video clips, tap any photo and swipe left or right to browse, and read the messages from everyone who loves you.
-        </p>
-      </div>
-      <div class="wall-grid" id="wall-container"></div>
-    </section>
+        <!-- TAB 3: FAMILY WALL -->
+        <section id="tab-wall" class="tab-panel">
+          <div class="velvet-card" style="margin-bottom: 1rem;">
+            <h2 class="section-heading">❤️ Messages &amp; Videos From Your Crew</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              Tap play on the video clips, tap any photo and swipe left or right to browse, and read the messages from everyone who loves you.
+            </p>
+          </div>
+          <div class="wall-grid" id="wall-container"></div>
+        </section>
 
-    <!-- TAB 4: OPEN WHEN VAULT -->
-    <section id="tab-vault" class="tab-panel">
-      <div class="velvet-card">
-        <h2 class="section-heading">✉️ "Open When..." Vault</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Keep this saved on your phone. Tap an envelope whenever you need a reminder of who you are to us.
-        </p>
-      </div>
-      <div id="vault-container"></div>
-    </section>
-  </div>
-
-  <!-- ================= FLOATING MUSIC BAR ================= -->
-  <div id="music-bar">
-    <div class="music-info">
-      <span class="music-disc" id="music-disc">🎵</span>
-      <div class="music-text">
-        <span class="music-title" id="track-title">Rise Slow</span>
-        <span class="music-artist" id="track-artist">Kimo Sounds • Tap Play for Soundtrack</span>
+        <!-- TAB 4: OPEN WHEN VAULT -->
+        <section id="tab-vault" class="tab-panel">
+          <div class="velvet-card">
+            <h2 class="section-heading">✉️ "Open When..." Vault</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+              Keep this saved on your phone. Tap an envelope whenever you need a reminder of who you are to us.
+            </p>
+          </div>
+          <div id="vault-container"></div>
+        </section>
       </div>
     </div>
-    <div class="music-controls">
-      <button class="music-btn primary" id="play-pause-btn" onclick="toggleMusic()">▶ Play</button>
-      <button class="music-btn" onclick="nextTrack()" title="Next Track">⏭</button>
-    </div>
-    <audio id="bg-audio" preload="metadata"></audio>
-  </div>
 
-  <!-- ================= BOTTOM NAVIGATION ================= -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('home', this)">
-      <span class="icon">🎬</span>
-      <span>Home &amp; Film</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('timeline', this)">
-      <span class="icon">🕰️</span>
-      <span>60 Years</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('wall', this)">
-      <span class="icon">❤️</span>
-      <span>Family Wall</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('vault', this)">
-      <span class="icon">✉️</span>
-      <span>Open When</span>
-    </button>
-  </nav>
+    <!-- ================= ANCHORED BOTTOM DOCK ================= -->
+    <div id="bottom-dock">
+      <div id="music-bar">
+        <div class="music-info">
+          <span class="music-disc" id="music-disc">🎵</span>
+          <div class="music-text">
+            <span class="music-title" id="track-title">Rise Slow</span>
+            <span class="music-artist" id="track-artist">Kimo Sounds • Tap Play for Soundtrack</span>
+          </div>
+        </div>
+        <div class="music-controls">
+          <button class="music-btn primary" id="play-pause-btn" onclick="toggleMusic()">▶ Play</button>
+          <button class="music-btn" onclick="nextTrack()" title="Next Track">⏭</button>
+        </div>
+        <audio id="bg-audio" preload="metadata"></audio>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="switchTab('home', this)">
+          <span class="icon">🎬</span>
+          <span>Home &amp; Film</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('timeline', this)">
+          <span class="icon">🕰️</span>
+          <span>60 Years</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('wall', this)">
+          <span class="icon">❤️</span>
+          <span>Family Wall</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('vault', this)">
+          <span class="icon">✉️</span>
+          <span>Open When</span>
+        </button>
+      </nav>
+    </div>
+  </div>
 
   <script>
     /* =====================================================================
@@ -874,6 +890,41 @@
         title: "Stuck On You (Reggae Version)",
         artist: "Rastafactori",
         src: "Audio/stuckonyou.mp3"
+      },
+      {
+        title: "Can't Help Falling in Love",
+        artist: "Elvis Presley",
+        src: "Audio/canthelpfallinginlove.mp3"
+      },
+      {
+        title: "In the Ghetto",
+        artist: "Elvis Presley",
+        src: "Audio/intheghetto.mp3"
+      },
+      {
+        title: "A Little Less Conversation",
+        artist: "Elvis Presley",
+        src: "Audio/alittlelessconversation.mp3"
+      },
+      {
+        title: "Are You Lonesome Tonight?",
+        artist: "Elvis Presley",
+        src: "Audio/areyoulonesometonight.mp3"
+      },
+      {
+        title: "Don't",
+        artist: "Elvis Presley",
+        src: "Audio/dont.mp3"
+      },
+      {
+        title: "Hound Dog",
+        artist: "Elvis Presley",
+        src: "Audio/hounddog.mp3"
+      },
+      {
+        title: "Jailhouse Rock",
+        artist: "Elvis Presley",
+        src: "Audio/jailhouserock.mp3"
       }
     ];
 
@@ -1013,330 +1064,4 @@
         quote: "Woof! Happy 60th Birthday to my favourite human (and thank you for naming me after the King). Extra treats today please!"
       },
       {
-        author: "Simon & Crew",
-        video: "",
-        photos: [
-          "wall-simon-01.jpg",
-          "wall-simon-02.jpg"
-        ],
-        quote: "Happy 60th, Jane! Everyone needs someone in their corner who won’t sugar-coat things, and I’ve always been grateful that’s you. Whenever things haven't gone to plan, I could always count on you to skip the nonsense, give it to me straight, and still offer the best support going. Cheers to 60 years of keeping us all in line!"
-      },
-      {
-        author: "Ethan",
-        video: "",
-        photos: [
-          "wall-ethan-01.jpg",
-          "wall-ethan-02.jpg"
-        ],
-        quote: "Happy 60th Birthday, Jane! Have a fantastic day!"
-      },
-      {
-        author: "Mum (Diane) & Dad",
-        video: "",
-        photos: [
-          "wall-mum-01.jpg",
-          "wall-dad-01.jpg",
-          "wall-dad-02.jpg"
-        ],
-        quote: "So proud of the woman you are. Wishing you the happiest 60th birthday, Jane!"
-      },
-      {
-        author: "Lee",
-        video: "",
-        photos: [
-          "wall-lee-01.jpg",
-          "wall-lee02.jpg"
-        ],
-        quote: "Happy 60th Birthday, Jane! Wishing you the best day ever! (Ready for Lee's personal message when it arrives!)"
-      },
-      {
-        author: "Aunty Wendy",
-        video: "",
-        photos: [],
-        quote: "Placeholder for Wendy's message from your visit—her words about Krakow and your constant care."
-      }
-    ];
-
-    const OPEN_WHEN_LETTERS = [
-      {
-        label: "Open when you're having a heavy day",
-        sub: "For the days when everything feels exhausting",
-        paragraphs: [
-          "Take a deep breath, my love. You carry so much for so many people, and you don't have to be strong every single second of the day.",
-          "On the days when your mind feels heavy, let me carry things for a bit. Put the kettle on, cuddle Elvis, and remember that you don't have to fix anything today—just resting is more than enough. I've got you. Always. — Col"
-        ],
-        photo: "03-home-wedding3.jpg"
-      },
-      {
-        label: "Open when you feel unappreciated",
-        sub: "A reminder of the difference you make",
-        paragraphs: [
-          "Think about what you did in Krakow from December 2024 to February 2025. Most people talk about being there for family—you actually lived it, putting your own life and job on hold for months so Wendy wasn't alone in a foreign hospital.",
-          "Even when nobody says it out loud during a busy week, every single person in this family sees your heart. You are irreplaceable."
-        ],
-        photo: "04-krakow-lock.jpg"
-      },
-      {
-        label: "Open when you need a smile",
-        sub: "A little Graceland & Elvis magic",
-        paragraphs: [
-          "Put on 'Can't Help Falling in Love' or 'Suspicious Minds', look at a photo from Memphis, and remember how lucky Elvis the pug is to be named after the King himself. Better days are always around the corner."
-        ],
-        photo: "02-elvis1.jpg"
-      }
-    ];
-
-    /* =====================================================================
-       MUSIC PLAYER ENGINE (Smart ducking when videos play)
-       ===================================================================== */
-    let currentTrack = 0;
-    const audioEl = document.getElementById("bg-audio");
-    const playPauseBtn = document.getElementById("play-pause-btn");
-    const musicDisc = document.getElementById("music-disc");
-
-    function loadTrack(index) {
-      currentTrack = index;
-      const track = PLAYLIST[currentTrack];
-      audioEl.src = track.src;
-      document.getElementById("track-title").textContent = track.title;
-      document.getElementById("track-artist").textContent = track.artist;
-    }
-
-    function toggleMusic() {
-      if (audioEl.paused) {
-        document.querySelectorAll("video").forEach(v => v.pause());
-        audioEl.play();
-        playPauseBtn.textContent = "⏸ Pause";
-        musicDisc.classList.add("spinning");
-      } else {
-        audioEl.pause();
-        playPauseBtn.textContent = "▶ Play";
-        musicDisc.classList.remove("spinning");
-      }
-    }
-
-    function nextTrack() {
-      const wasPlaying = !audioEl.paused;
-      loadTrack((currentTrack + 1) % PLAYLIST.length);
-      if (wasPlaying) {
-        audioEl.play();
-        playPauseBtn.textContent = "⏸ Pause";
-        musicDisc.classList.add("spinning");
-      }
-    }
-
-    audioEl.addEventListener("ended", () => {
-      loadTrack((currentTrack + 1) % PLAYLIST.length);
-      audioEl.play();
-    });
-
-    /* =====================================================================
-       SWIPEABLE GALLERY LIGHTBOX ENGINE
-       ===================================================================== */
-    const GALLERY_COLLECTIONS = {};
-    let activeGallery = [];
-    let activePhotoIdx = 0;
-
-    function openGalleryLightbox(galleryId, index) {
-      activeGallery = GALLERY_COLLECTIONS[galleryId] || [];
-      activePhotoIdx = index;
-      updateLightboxView();
-      document.getElementById("lightbox").classList.add("active");
-    }
-
-    function openSingleLightbox(src) {
-      activeGallery = [src];
-      activePhotoIdx = 0;
-      updateLightboxView();
-      document.getElementById("lightbox").classList.add("active");
-    }
-
-    function updateLightboxView() {
-      if (!activeGallery.length) return;
-      const img = document.getElementById("lightbox-img");
-      img.style.opacity = 0.35;
-      img.src = activeGallery[activePhotoIdx];
-      img.onload = () => { img.style.opacity = 1; };
-
-      const total = activeGallery.length;
-      document.getElementById("lb-counter").textContent = `${activePhotoIdx + 1} / ${total}`;
-      document.getElementById("lb-prev").style.display = total > 1 ? "flex" : "none";
-      document.getElementById("lb-next").style.display = total > 1 ? "flex" : "none";
-      document.getElementById("lb-hint").style.display = total > 1 ? "block" : "none";
-    }
-
-    function stepLightbox(delta) {
-      if (activeGallery.length <= 1) return;
-      activePhotoIdx = (activePhotoIdx + delta + activeGallery.length) % activeGallery.length;
-      updateLightboxView();
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("active");
-    }
-
-    // Touch swipe detection for iPhone / mobile
-    let touchStartX = 0;
-    let touchStartY = 0;
-    const lbEl = document.getElementById("lightbox");
-
-    lbEl.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-
-    lbEl.addEventListener("touchend", (e) => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      // Horizontal swipe threshold (at least 40px and more horizontal than vertical)
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0) stepLightbox(1);  // Swipe left -> Next photo
-        else stepLightbox(-1);        // Swipe right -> Previous photo
-      }
-    }, { passive: true });
-
-    // Keyboard arrow support when viewing on laptop
-    document.addEventListener("keydown", (e) => {
-      if (!lbEl.classList.contains("active")) return;
-      if (e.key === "ArrowRight") stepLightbox(1);
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "Escape") closeLightbox();
-    });
-
-    /* =====================================================================
-       APP ENGINE (Builds the page automatically from the lists above)
-       ===================================================================== */
-
-    let galleryCounter = 0;
-    function renderPhotos(photoList) {
-      if (!photoList || photoList.length === 0) return "";
-      const gridId = `gallery-${galleryCounter++}`;
-      GALLERY_COLLECTIONS[gridId] = photoList;
-
-      if (photoList.length === 1) {
-        return `<div class="photo-grid-single" onclick="openGalleryLightbox('${gridId}', 0)"><img src="${photoList[0]}" alt="Memory photo" loading="lazy" /></div>`;
-      }
-      const gridClass = photoList.length === 2 ? "photo-grid-multi two-col" : "photo-grid-multi";
-      const previewLimit = 9;
-      const hasMore = photoList.length > previewLimit;
-
-      const cells = photoList.map((src, idx) => {
-        const hiddenClass = (hasMore && idx >= previewLimit) ? " hidden-photo" : "";
-        return `<div class="grid-cell${hiddenClass}" onclick="openGalleryLightbox('${gridId}', ${idx})"><img src="${src}" alt="Memory photo" loading="lazy" /></div>`;
-      }).join("");
-
-      const toggleBtn = hasMore
-        ? `<button class="btn-outline-gold" onclick="toggleGallery('${gridId}', ${photoList.length}, this)">Show All ${photoList.length} Photos ✨</button>`
-        : "";
-
-      return `<div id="${gridId}" class="${gridClass}">${cells}</div>${toggleBtn}`;
-    }
-
-    function toggleGallery(gridId, totalCount, btn) {
-      const grid = document.getElementById(gridId);
-      const isExpanded = grid.classList.toggle("expanded");
-      btn.textContent = isExpanded ? "Show Fewer Photos ▲" : `Show All ${totalCount} Photos ✨`;
-    }
-
-    function renderVideo(videoSrc) {
-      if (!videoSrc) return "";
-      return `
-        <div class="inline-video-box">
-          <video controls playsinline preload="metadata" onplay="handleVideoPlay(this)">
-            <source src="${videoSrc}" type="video/mp4" />
-            Your browser does not support video playback.
-          </video>
-        </div>
-      `;
-    }
-
-    function handleVideoPlay(activeVideo) {
-      if (!audioEl.paused) {
-        audioEl.pause();
-        playPauseBtn.textContent = "▶ Play";
-        musicDisc.classList.remove("spinning");
-      }
-      document.querySelectorAll("video").forEach(v => {
-        if (v !== activeVideo) v.pause();
-      });
-    }
-
-    function buildApp() {
-      loadTrack(0);
-      document.getElementById("reason-display").textContent = `"${REASONS_WE_LOVE_YOU[0]}"`;
-
-      const timelineEl = document.getElementById("timeline-container");
-      timelineEl.innerHTML = TIMELINE_CHAPTERS.map(ch => `
-        <div class="timeline-item">
-          <span class="era-badge">${ch.era}</span>
-          <h3 style="margin: 0.2rem 0 0.4rem;">${ch.title}</h3>
-          <p style="font-size: 0.92rem; color: var(--text-muted);">${ch.text}</p>
-          ${renderVideo(ch.video)}
-          ${renderPhotos(ch.photos)}
-        </div>
-      `).join("");
-
-      const wallEl = document.getElementById("wall-container");
-      wallEl.innerHTML = FAMILY_WALL.map(item => `
-        <div class="tribute-card">
-          <div class="tribute-author">
-            <span>${item.author}</span>
-            ${item.video ? `<span class="video-pill">🎬 Video Clip</span>` : ""}
-          </div>
-          ${renderVideo(item.video)}
-          ${renderPhotos(item.photos)}
-          <p class="tribute-quote">"${item.quote}"</p>
-        </div>
-      `).join("");
-
-      const vaultEl = document.getElementById("vault-container");
-      vaultEl.innerHTML = OPEN_WHEN_LETTERS.map(env => `
-        <div class="envelope-card" onclick="this.classList.toggle('open')">
-          <button class="envelope-header">
-            <div>
-              <span class="envelope-label">${env.label}</span>
-              <span class="envelope-sub">${env.sub}</span>
-            </div>
-            <span class="envelope-icon">✉️</span>
-          </button>
-          <div class="envelope-body">
-            ${env.paragraphs.map(p => `<p style="margin-bottom: 0.75rem;">${p}</p>`).join("")}
-            ${env.photo ? `<div class="photo-grid-single" onclick="event.stopPropagation(); openSingleLightbox('${env.photo}')"><img src="${env.photo}" alt="Keepsake photo" loading="lazy" /></div>` : ""}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    let reasonIndex = 0;
-    function nextReason() {
-      reasonIndex = (reasonIndex + 1) % REASONS_WE_LOVE_YOU.length;
-      const el = document.getElementById("reason-display");
-      el.style.opacity = 0;
-      setTimeout(() => {
-        el.textContent = `"${REASONS_WE_LOVE_YOU[reasonIndex]}"`;
-        el.style.opacity = 1;
-      }, 180);
-    }
-
-    function checkPasscode() {
-      const val = document.getElementById("passcode-input").value.trim().toUpperCase();
-      if (val === "1966" || val === "ELVIS") {
-        document.getElementById("lock-screen").classList.add("unlocked");
-      } else {
-        document.getElementById("lock-error").textContent = "Not quite! Try 1966 or ELVIS ✨";
-      }
-    }
-
-    function switchTab(tabName, btn) {
-      document.querySelectorAll("video").forEach(v => v.pause());
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + tabName).classList.add("active");
-      btn.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    buildApp();
-  </script>
-</body>
-</html>
+        author:
