@@ -167,29 +167,96 @@
       min-height: 1.2rem;
     }
 
-    /* ================= LIGHTBOX FULLSCREEN PHOTO VIEWER ================= */
+    /* ================= SWIPEABLE FULLSCREEN LIGHTBOX ================= */
     #lightbox {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(6, 8, 14, 0.95);
+      background: rgba(6, 8, 14, 0.96);
       display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
-      cursor: zoom-out;
+      padding: 1rem;
+      touch-action: pan-y;
+      user-select: none;
     }
 
     #lightbox.active {
       display: flex;
     }
 
+    .lb-top-bar {
+      position: absolute;
+      top: calc(0.85rem + env(safe-area-inset-top));
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2010;
+    }
+
+    .lb-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(26, 23, 39, 0.85);
+      border: 1px solid var(--card-border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .lb-close {
+      background: rgba(26, 23, 39, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     #lightbox img {
       max-width: 100%;
-      max-height: 90vh;
+      max-height: 82vh;
       border-radius: 12px;
       border: 1px solid var(--gold);
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.15s ease;
+    }
+
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(26, 23, 39, 0.82);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2010;
+    }
+
+    .lb-nav-btn.prev { left: 0.75rem; }
+    .lb-nav-btn.next { right: 0.75rem; }
+
+    .lb-hint {
+      position: absolute;
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.8;
     }
 
     /* ================= MAIN APP LAYOUT ================= */
@@ -657,9 +724,16 @@
     <p class="lock-error" id="lock-error"></p>
   </div>
 
-  <!-- ================= FULLSCREEN PHOTO LIGHTBOX ================= -->
-  <div id="lightbox" onclick="closeLightbox()">
+  <!-- ================= SWIPEABLE FULLSCREEN LIGHTBOX ================= -->
+  <div id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <div class="lb-top-bar">
+      <span class="lb-counter" id="lb-counter">1 / 1</span>
+      <button class="lb-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+    </div>
+    <button class="lb-nav-btn prev" id="lb-prev" onclick="stepLightbox(-1)" aria-label="Previous">‹</button>
     <img id="lightbox-img" src="" alt="Full view" />
+    <button class="lb-nav-btn next" id="lb-next" onclick="stepLightbox(1)" aria-label="Next">›</button>
+    <span class="lb-hint" id="lb-hint">Swipe left or right to browse</span>
   </div>
 
   <!-- ================= MAIN APP ================= -->
@@ -688,7 +762,7 @@
 
       <div class="velvet-card">
         <h2 class="section-heading">💌 A Note From Col</h2>
-        <div class="photo-grid-single" style="margin-bottom: 1.1rem;" onclick="openLightbox('03-home-wedding4.jpg')">
+        <div class="photo-grid-single" style="margin-bottom: 1.1rem;" onclick="openSingleLightbox('03-home-wedding4.jpg')">
           <img src="03-home-wedding4.jpg" alt="Forever and forever" />
         </div>
         <p style="margin-bottom: 0.85rem;">
@@ -711,7 +785,7 @@
       <div class="velvet-card">
         <h2 class="section-heading">✨ 60 Years in Chapters</h2>
         <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
-          Six decades of laughter, loyalty, Elvis songs, and fierce love. Tap any photo to view it full-screen.
+          Six decades of laughter, loyalty, Elvis songs, and fierce love. Tap any photo and swipe to browse.
         </p>
         <div class="timeline" id="timeline-container"></div>
       </div>
@@ -722,7 +796,7 @@
       <div class="velvet-card" style="margin-bottom: 1rem;">
         <h2 class="section-heading">❤️ Messages &amp; Videos From Your Crew</h2>
         <p style="color: var(--text-muted); font-size: 0.9rem;">
-          Tap play on the video clips, tap any photo to enlarge, and read the messages from everyone who loves you.
+          Tap play on the video clips, tap any photo and swipe left or right to browse, and read the messages from everyone who loves you.
         </p>
       </div>
       <div class="wall-grid" id="wall-container"></div>
@@ -778,7 +852,7 @@
 
   <script>
     /* =====================================================================
-       EASY CONTENT CONFIGURATION (Root directory paths for GitHub Pages)
+       EASY CONTENT CONFIGURATION
        ===================================================================== */
 
     function makeNumberedList(prefix, start, end, padDigits, ext) {
@@ -794,12 +868,12 @@
       {
         title: "Rise Slow",
         artist: "Kimo Sounds",
-        src: "riseslow.mp3"
+        src: "Audio/riseslow.mp3"
       },
       {
         title: "Stuck On You (Reggae Version)",
         artist: "Rastafactori",
-        src: "stuckonyou.mp3"
+        src: "Audio/stuckonyou.mp3"
       }
     ];
 
@@ -1057,32 +1131,98 @@
     });
 
     /* =====================================================================
-       APP ENGINE (Builds the page automatically from the lists above)
+       SWIPEABLE GALLERY LIGHTBOX ENGINE
        ===================================================================== */
+    const GALLERY_COLLECTIONS = {};
+    let activeGallery = [];
+    let activePhotoIdx = 0;
 
-    function openLightbox(src) {
-      document.getElementById("lightbox-img").src = src;
+    function openGalleryLightbox(galleryId, index) {
+      activeGallery = GALLERY_COLLECTIONS[galleryId] || [];
+      activePhotoIdx = index;
+      updateLightboxView();
       document.getElementById("lightbox").classList.add("active");
+    }
+
+    function openSingleLightbox(src) {
+      activeGallery = [src];
+      activePhotoIdx = 0;
+      updateLightboxView();
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    function updateLightboxView() {
+      if (!activeGallery.length) return;
+      const img = document.getElementById("lightbox-img");
+      img.style.opacity = 0.35;
+      img.src = activeGallery[activePhotoIdx];
+      img.onload = () => { img.style.opacity = 1; };
+
+      const total = activeGallery.length;
+      document.getElementById("lb-counter").textContent = `${activePhotoIdx + 1} / ${total}`;
+      document.getElementById("lb-prev").style.display = total > 1 ? "flex" : "none";
+      document.getElementById("lb-next").style.display = total > 1 ? "flex" : "none";
+      document.getElementById("lb-hint").style.display = total > 1 ? "block" : "none";
+    }
+
+    function stepLightbox(delta) {
+      if (activeGallery.length <= 1) return;
+      activePhotoIdx = (activePhotoIdx + delta + activeGallery.length) % activeGallery.length;
+      updateLightboxView();
     }
 
     function closeLightbox() {
       document.getElementById("lightbox").classList.remove("active");
     }
 
+    // Touch swipe detection for iPhone / mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const lbEl = document.getElementById("lightbox");
+
+    lbEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    lbEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      // Horizontal swipe threshold (at least 40px and more horizontal than vertical)
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) stepLightbox(1);  // Swipe left -> Next photo
+        else stepLightbox(-1);        // Swipe right -> Previous photo
+      }
+    }, { passive: true });
+
+    // Keyboard arrow support when viewing on laptop
+    document.addEventListener("keydown", (e) => {
+      if (!lbEl.classList.contains("active")) return;
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    /* =====================================================================
+       APP ENGINE (Builds the page automatically from the lists above)
+       ===================================================================== */
+
     let galleryCounter = 0;
     function renderPhotos(photoList) {
       if (!photoList || photoList.length === 0) return "";
-      if (photoList.length === 1) {
-        return `<div class="photo-grid-single" onclick="openLightbox('${photoList[0]}')"><img src="${photoList[0]}" alt="Memory photo" loading="lazy" /></div>`;
-      }
       const gridId = `gallery-${galleryCounter++}`;
+      GALLERY_COLLECTIONS[gridId] = photoList;
+
+      if (photoList.length === 1) {
+        return `<div class="photo-grid-single" onclick="openGalleryLightbox('${gridId}', 0)"><img src="${photoList[0]}" alt="Memory photo" loading="lazy" /></div>`;
+      }
       const gridClass = photoList.length === 2 ? "photo-grid-multi two-col" : "photo-grid-multi";
       const previewLimit = 9;
       const hasMore = photoList.length > previewLimit;
 
       const cells = photoList.map((src, idx) => {
         const hiddenClass = (hasMore && idx >= previewLimit) ? " hidden-photo" : "";
-        return `<div class="grid-cell${hiddenClass}" onclick="openLightbox('${src}')"><img src="${src}" alt="Memory photo" loading="lazy" /></div>`;
+        return `<div class="grid-cell${hiddenClass}" onclick="openGalleryLightbox('${gridId}', ${idx})"><img src="${src}" alt="Memory photo" loading="lazy" /></div>`;
       }).join("");
 
       const toggleBtn = hasMore
@@ -1161,7 +1301,7 @@
           </button>
           <div class="envelope-body">
             ${env.paragraphs.map(p => `<p style="margin-bottom: 0.75rem;">${p}</p>`).join("")}
-            ${env.photo ? `<div class="photo-grid-single" onclick="event.stopPropagation(); openLightbox('${env.photo}')"><img src="${env.photo}" alt="Keepsake photo" loading="lazy" /></div>` : ""}
+            ${env.photo ? `<div class="photo-grid-single" onclick="event.stopPropagation(); openSingleLightbox('${env.photo}')"><img src="${env.photo}" alt="Keepsake photo" loading="lazy" /></div>` : ""}
           </div>
         </div>
       `).join("");
