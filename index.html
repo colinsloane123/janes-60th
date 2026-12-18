@@ -808,12 +808,11 @@
             <p style="color: var(--text-muted); font-size: 0.92rem;">
               Grab a cuppa, get comfortable, and press play. Made from photos, stories, and video messages from the people who love you most.
             </p>
-            <div class="video-frame">
-              <div style="font-size: 2rem; margin-bottom: 0.4rem;">🎞️</div>
-              <strong style="color: var(--gold-light);">Tribute Documentary Ready for Premiere</strong>
-              <span style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
-                (Main documentary slot — plus individual video clips are live on the Timeline &amp; Family Wall tabs!)
-              </span>
+            <div class="inline-video-box">
+              <video controls playsinline preload="metadata" onplay="handleVideoPlay(this)">
+                <source src="tribute-film.mp4" type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
             </div>
           </div>
 
@@ -881,7 +880,7 @@
           <span class="music-disc" id="music-disc">🎵</span>
           <div class="music-text">
             <span class="music-title" id="track-title">Rise Slow</span>
-            <span class="music-artist" id="track-artist">Kimo Sounds • 1 / 10</span>
+            <span class="music-artist" id="track-artist">Kimo Sounds • 1 / 18</span>
           </div>
         </div>
         <div class="music-controls">
@@ -959,9 +958,19 @@
         src: "Audio/areyoulonesometonight.mp3"
       },
       {
+        title: "Blue Moon of Kentucky",
+        artist: "Elvis Presley",
+        src: "Audio/bluemoonofkentucky.mp3"
+      },
+      {
         title: "Don't",
         artist: "Elvis Presley",
         src: "Audio/dont.mp3"
+      },
+      {
+        title: "Growing Up Beside You",
+        artist: "Paolo Nutini",
+        src: "Audio/growingupbesideyou.mp3"
       },
       {
         title: "Hound Dog",
@@ -972,6 +981,36 @@
         title: "Jailhouse Rock",
         artist: "Elvis Presley",
         src: "Audio/jailhouserock.mp3"
+      },
+      {
+        title: "King Creole",
+        artist: "Elvis Presley",
+        src: "Audio/kingcreole.mp3"
+      },
+      {
+        title: "Last Request",
+        artist: "Paolo Nutini",
+        src: "Audio/lastrequest.mp3"
+      },
+      {
+        title: "Moody Blue",
+        artist: "Elvis Presley",
+        src: "Audio/moodyblue.mp3"
+      },
+      {
+        title: "Mystery Train / Tiger Man (Live)",
+        artist: "Elvis Presley",
+        src: "Audio/mysterytrain.mp3"
+      },
+      {
+        title: "New Shoes",
+        artist: "Paolo Nutini",
+        src: "Audio/newshoes.mp3"
+      },
+      {
+        title: "Suspicious Minds (Live in Las Vegas)",
+        artist: "Elvis Presley",
+        src: "Audio/suspiciousminds.mp3"
       },
       {
         title: "Boston",
@@ -1002,7 +1041,7 @@
         title: "Elvis & Graceland",
         text: "From Elvis records at home to walking through Graceland with your mum Diane in September 2024—a bucket-list dream come true.",
         video: "",
-        photos: makeNumberedList("02-elvis", 1, 8, 0, ".jpg")
+        photos: makeNumberedList("02-elvis", 1, 12, 0, ".jpg")
       },
       {
         era: "Chapter 3 • Home, Family & Adventures",
@@ -1010,12 +1049,8 @@
         text: "From our wedding day to Christmases, unforgettable trips to Australia, and watching the grandkids grow up.",
         video: "",
         photos: [
-          "03-home-wedding1.jpg",
+          ...makeNumberedList("03-home-wedding", 1, 7, 0, ".jpg"),
           "03-home-wedding2.gif",
-          "03-home-wedding2.jpg",
-          "03-home-wedding3.jpg",
-          "03-home-wedding4.jpg",
-          "03-home-wedding5.jpg",
           "03-home-christmas1.jpg",
           "03-home-christmas2.jpg",
           "03-home-christmas3.jpg",
@@ -1026,18 +1061,18 @@
           "03-home-holidays2.jpg",
           "03-home-holidays3.jpg",
           "03-home-holidays4.jpg",
-          ...makeNumberedList("03-home-australia", 1, 29, 0, ".jpg")
+          ...makeNumberedList("03-home-australia", 1, 32, 0, ".jpg")
         ]
       },
       {
         era: "Chapter 4 • Winter 2024 – 2025",
         title: "The Rock of Krakow",
         text: "When Aunty Wendy fell ill at the Krakow Christmas markets in December 2024, you never left her side—staying in Poland until February 17th, 2025, bringing her safely home to Bradford, and continuing to care for her every single week since.",
-        video: "",
+        video: "01-poland.mp4",
         photos: [
           "04-krakow-lock.jpg",
           ...makeNumberedList("04-krakow-xmas", 1, 5, 0, ".jpg"),
-          ...makeNumberedList("04-krakow-travel", 1, 15, 0, ".jpg")
+          ...makeNumberedList("04-krakow-travel", 1, 17, 0, ".jpg")
         ]
       },
       {
@@ -1045,6 +1080,13 @@
         title: "Zakopane Family Adventures",
         text: "Back in Poland for proper holiday memories with James, Lee, Isobelle, and Theo—mountain views, family laughs, and a legendary Biedronka loyalty card run.",
         video: "extra-zakopane-2026.mp4",
+        photos: []
+      },
+      {
+        era: "Chapter 6 • Poland Clip",
+        title: "More Poland Memories",
+        text: "Another favourite moment from Poland.",
+        video: "01-poland3.MOV",
         photos: []
       }
     ];
@@ -1117,20 +1159,20 @@
       },
       {
         author: "Hayley",
-        video: "",
-        photos: makeNumberedList("wall-hayley-", 1, 100, 2, ".jpg"),
+        video: "01-hayley.mp4",
+        photos: makeNumberedList("wall-hayley-", 1, 101, 2, ".jpg"),
         quote: "Happy 60th Birthday, Jane! Love you loads! (Ready for Hayley's personal message when she sends it!)"
       },
       {
         author: "Col & Jane",
         video: "",
-        photos: makeNumberedList("wall-janecol-", 1, 12, 2, ".jpg"),
+        photos: makeNumberedList("wall-janecol-", 1, 15, 2, ".jpg"),
         quote: "Through every adventure, quiet cuppa, and crazy year—here's to our next chapter together. Love you always, Col."
       },
       {
         author: "Elvis (The Pug) 🐾",
         video: "",
-        photos: makeNumberedList("wall-elvis-", 1, 22, 2, ".jpg"),
+        photos: makeNumberedList("wall-elvis-", 1, 23, 2, ".jpg"),
         quote: "Woof! Happy 60th Birthday to my favourite human (and thank you for naming me after the King). Extra treats today please!"
       },
       {
@@ -1155,7 +1197,7 @@
         author: "Mum (Diane) & Dad",
         video: "",
         photos: [
-          "wall-mum-01.jpg",
+          ...makeNumberedList("wall-mum-", 1, 5, 2, ".jpg"),
           "wall-dad-01.jpg",
           "wall-dad-02.jpg"
         ],
@@ -1166,15 +1208,33 @@
         video: "",
         photos: [
           "wall-lee-01.jpg",
-          "wall-lee02.jpg"
+          "wall-lee02.jpg",
+          "wall-lee03.jpg",
+          "wall-lee04.jpg",
+          "wall-lee05.jpg"
         ],
         quote: "Happy 60th Birthday, Jane! Wishing you the best day ever! (Ready for Lee's personal message when it arrives!)"
       },
       {
+        author: "James",
+        video: "",
+        photos: [
+          "wall-james-01.jpg"
+        ],
+        quote: "Happy 60th Birthday, Jane!"
+      },
+      {
         author: "Aunty Wendy",
         video: "",
-        photos: [],
-        quote: "Placeholder for Wendy's message from your visit—her words about Krakow and your constant care."
+        photos: [
+          "wall-wendy (1).JPG",
+          "wall-wendy (2).jpg",
+          "wall-wendy (3).jpg",
+          "wall-wendy (4).jpg",
+          "wall-wendy (5).JPG",
+          ...makeNumberedList("wall-wendy (", 6, 19, 0, ").jpg")
+        ],
+        quote: "Always in our hearts — precious memories with Aunty Wendy."
       }
     ];
 
@@ -1402,10 +1462,11 @@
 
     function renderVideo(videoSrc) {
       if (!videoSrc) return "";
+      const mimeType = videoSrc.toLowerCase().endsWith(".mov") ? "video/quicktime" : "video/mp4";
       return `
         <div class="inline-video-box">
           <video controls playsinline preload="metadata" onplay="handleVideoPlay(this)">
-            <source src="${videoSrc}" type="video/mp4" />
+            <source src="${videoSrc}" type="${mimeType}" />
             Your browser does not support video playback.
           </video>
         </div>
